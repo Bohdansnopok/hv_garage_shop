@@ -17,13 +17,13 @@ import {
 import { Logo } from "@/components/logo";
 
 const categories = [
-  { name: "Автозвук", image: "/images/categories/car-audio.webp" },
-  { name: "Автосвітло", image: "/images/categories/car-lighting.webp" },
-  { name: "Відеореєстратори", image: "/images/categories/dashcams.webp" },
-  { name: "Камери паркування", image: "/images/categories/parking-cameras.webp" },
-  { name: "Мультимедіа", image: "/images/categories/multimedia.webp" },
-  { name: "Паркувальні радари", image: "/images/categories/parking-sensors.webp" },
-  { name: "Штатні головні пристрої", image: "/images/categories/head-units.webp" },
+  { name: "Автозвук", image: "/images/categories/car-audio.png" },
+  { name: "Автосвітло", image: "/images/categories/car-lighting.png" },
+  { name: "Відеореєстратори", image: "/images/categories/dashcams.png" },
+  { name: "Камери паркування", image: "/images/categories/parking-cameras.png" },
+  { name: "Мультимедіа", image: "/images/categories/multimedia.png" },
+  { name: "Паркувальні радари", image: "/images/categories/parking-sensors.png" },
+  { name: "Штатні головні пристрої", image: "/images/categories/head-units.png" },
 ];
 
 const products = [
