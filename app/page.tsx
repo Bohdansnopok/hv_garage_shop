@@ -15,6 +15,7 @@ import {
   Tags,
   Truck,
 } from "lucide-react";
+import Image from "next/image";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Logo } from "@/components/logo";
@@ -139,17 +140,17 @@ export default function Home() {
 
           <div className="relative mt-14 h-[300px] lg:mt-0 lg:h-[500px]">
             <div className="absolute inset-0 lg:left-10">
-              <div className="image-placeholder relative h-full overflow-hidden rounded-2xl border border-white/10">
-                <div className="absolute inset-0 bg-hero-grid bg-[size:44px_44px] opacity-30" />
-                <div className="absolute inset-x-[8%] bottom-[16%] h-[38%] rounded-[50%_55%_18%_22%] border border-white/20 bg-gradient-to-b from-zinc-600/40 to-black shadow-[0_30px_60px_rgba(0,0,0,.8)]">
-                  <div className="absolute -bottom-7 left-[12%] size-20 rounded-full border-[13px] border-zinc-800 bg-zinc-950 shadow-inner sm:size-24" />
-                  <div className="absolute -bottom-7 right-[12%] size-20 rounded-full border-[13px] border-zinc-800 bg-zinc-950 shadow-inner sm:size-24" />
-                  <div className="absolute left-[11%] top-[16%] h-[4px] w-16 bg-primary shadow-[0_0_18px_#e11d48]" />
-                  <div className="absolute right-[11%] top-[16%] h-[4px] w-16 bg-primary shadow-[0_0_18px_#e11d48]" />
-                </div>
-                <span className="absolute right-6 top-6 text-[10px] font-bold uppercase tracking-[.24em] text-white/25">
-                  Hero image placeholder
-                </span>
+              <div className="relative h-full overflow-hidden rounded-2xl border border-white/10 bg-[#111] shadow-[0_30px_90px_rgba(0,0,0,.55)]">
+                <Image
+                  src="/images/hv-garage-hero.png"
+                  alt="Чорний спортивний автомобіль у преміальному гаражі"
+                  fill
+                  priority
+                  sizes="(max-width: 1024px) 100vw, 55vw"
+                  className="object-cover object-center"
+                />
+                <div className="absolute inset-0 bg-gradient-to-r from-black/20 via-transparent to-primary/[0.06]" />
+                <div className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-black/45 to-transparent" />
               </div>
             </div>
           </div>
