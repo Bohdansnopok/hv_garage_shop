@@ -17,13 +17,13 @@ import {
 import { Logo } from "@/components/logo";
 
 const categories = [
-  "Автозвук",
-  "Автосвітло",
-  "Відеореєстратори",
-  "Камери паркування",
-  "Мультимедіа",
-  "Паркувальні радари",
-  "Штатні головні пристрої",
+  { name: "Автозвук", image: "/images/categories/car-audio.webp" },
+  { name: "Автосвітло", image: "/images/categories/car-lighting.webp" },
+  { name: "Відеореєстратори", image: "/images/categories/dashcams.webp" },
+  { name: "Камери паркування", image: "/images/categories/parking-cameras.webp" },
+  { name: "Мультимедіа", image: "/images/categories/multimedia.webp" },
+  { name: "Паркувальні радари", image: "/images/categories/parking-sensors.webp" },
+  { name: "Штатні головні пристрої", image: "/images/categories/head-units.webp" },
 ];
 
 const products = [
@@ -102,12 +102,15 @@ export default function Home() {
           </div>
           <div className="category-grid">
             {categories.map((category, index) => (
-              <article className={`category-card ${index === 0 || index === 4 ? "category-card--wide" : ""}`} key={category}>
-                <Placeholder text={`Категорія ${String(index + 1).padStart(2, "0")}`} />
+              <article
+                className={`category-card ${index === 0 || index === 4 ? "category-card--wide" : ""}`}
+                key={category.name}
+                style={{ backgroundImage: `url("${category.image}")` }}
+              >
                 <div className="category-card__shade" />
                 <span className="category-card__number">{String(index + 1).padStart(2, "0")}</span>
                 <div className="category-card__content">
-                  <h3>{category}</h3>
+                  <h3>{category.name}</h3>
                   <span className="round-arrow"><ArrowRight /></span>
                 </div>
               </article>
