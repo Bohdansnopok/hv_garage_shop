@@ -15,7 +15,6 @@ import {
   Tags,
   Truck,
 } from "lucide-react";
-import Image from "next/image";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Logo } from "@/components/logo";
@@ -141,13 +140,10 @@ export default function Home() {
           <div className="relative mt-14 h-[300px] lg:mt-0 lg:h-[500px]">
             <div className="absolute inset-0 lg:left-10">
               <div className="relative h-full overflow-hidden rounded-2xl border border-white/10 bg-[#111] shadow-[0_30px_90px_rgba(0,0,0,.55)]">
-                <Image
+                <img
                   src="/images/hv-garage-hero.png"
                   alt="Чорний спортивний автомобіль у преміальному гаражі"
-                  fill
-                  priority
-                  sizes="(max-width: 1024px) 100vw, 55vw"
-                  className="object-cover object-center"
+                  className="absolute inset-0 size-full object-cover object-center"
                 />
                 <div className="absolute inset-0 bg-gradient-to-r from-black/20 via-transparent to-primary/[0.06]" />
                 <div className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-black/45 to-transparent" />
