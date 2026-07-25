@@ -64,24 +64,20 @@ export function AdminProductForm() {
         </a>
 
         <nav className="admin-nav" aria-label="Навігація адмін-панелі">
-          <a href="#">
+          <a href="/admin">
             <LayoutDashboard /> Огляд
           </a>
-          <a className="is-active" href="#">
+          <a className="is-active" href="/admin/products">
             <Package /> Товари
           </a>
-          <a href="#">
+          <a href="/admin/categories">
             <ShoppingBag /> Категорії
           </a>
-          <a href="#">
+          <a href="/admin/settings">
             <Settings /> Налаштування
           </a>
         </nav>
 
-        <div className="admin-sidebar__footer">
-          <span>HV Garage Shop</span>
-          <small>Frontend preview</small>
-        </div>
       </aside>
 
       <section className="admin-content">
@@ -97,7 +93,6 @@ export function AdminProductForm() {
             <span>AD</span>
             <div>
               <strong>Адміністратор</strong>
-              <small>Локальний режим</small>
             </div>
           </div>
         </header>
@@ -302,13 +297,6 @@ export function AdminProductForm() {
                 </label>
               </section>
 
-              <div className="admin-notice">
-                <strong>Тільки frontend</strong>
-                <p>
-                  Дані не надсилаються на сервер і скинуться після
-                  перезавантаження сторінки.
-                </p>
-              </div>
             </aside>
           </div>
         </form>
