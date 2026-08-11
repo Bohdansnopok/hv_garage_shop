@@ -7,7 +7,7 @@ export type Product = {
 export type ProductInput = Omit<Product, "id" | "createdAt" | "updatedAt">;
 export type Stats = { totalProducts: number; totalCategories: number; inStock: number; averagePrice: number; catalogValue: number };
 
-export const API_URL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:4000/api";
+export const API_URL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:8787/api";
 export const money = (value: number | string) => `${new Intl.NumberFormat("uk-UA").format(Number(value))} ₴`;
 
 export async function api<T>(path: string, options: RequestInit = {}): Promise<T> {

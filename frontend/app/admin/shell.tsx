@@ -1,4 +1,4 @@
-import { LayoutDashboard, Package, Settings, ShoppingBag } from "lucide-react";
+import { ClipboardList, LayoutDashboard, Package, Settings, ShoppingBag } from "lucide-react";
 import { Logo } from "@/components/logo";
 import { AdminAuth } from "@/components/admin-auth";
 
@@ -9,8 +9,9 @@ export function AdminShell({ children, title }: { children: React.ReactNode; tit
       <nav className="admin-nav">
         <a href="/admin"><LayoutDashboard />Огляд</a>
         <a href="/admin/products"><Package />Товари</a>
+        <a href="/admin/orders"><ClipboardList />Замовлення</a>
         <a href="/admin/categories"><ShoppingBag />Категорії</a>
-        <a href="/admin/settings"><Settings />Налаштування</a>
+        <a href="/admin/settings"><Settings />Адміністратори</a>
       </nav>
     </aside>
     <section className="admin-content">

@@ -9,12 +9,12 @@ import {
   Search,
   Send,
   ShieldCheck,
-  ShoppingBag,
   Tags,
   Truck,
 } from "lucide-react";
 import { Logo } from "@/components/logo";
 import { PopularProducts } from "@/components/popular-products";
+import { CartButton } from "@/components/cart";
 
 const categories = [
   { name: "Автозвук", slug: "car-audio", image: "/images/categories/car-audio.png" },
@@ -55,7 +55,7 @@ export default function Home() {
             <a href="https://instagram.com/bogdan_snopok" aria-label="Instagram"><Instagram /></a>
             <a href="tel:+380965821735">+38 096 582 17 35</a>
           </div>
-          <button className="icon-button" type="button" aria-label="Кошик"><ShoppingBag /></button>
+          <CartButton />
           <button className="icon-button header__menu" type="button" aria-label="Меню"><Menu /></button>
         </div>
       </header>

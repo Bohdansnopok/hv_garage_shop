@@ -1,8 +1,11 @@
-import { ArrowUpRight, Check, Clock3, X } from "lucide-react";
+"use client";
+import { ArrowUpRight, Check, Clock3, ShoppingCart, X } from "lucide-react";
 import { money, Product } from "@/lib/api";
 import { getCategory } from "@/data/catalog";
+import { useCart } from "@/components/cart";
 
 export function ProductCard({ product }: { product: Product }) {
+  const { add } = useCart();
   const category = getCategory(product.category);
   const available = product.status === "В наявності";
   const discount = product.oldPrice && Number(product.oldPrice) > Number(product.price)
@@ -21,7 +24,7 @@ export function ProductCard({ product }: { product: Product }) {
       </span>
       <h3><a href={`/products/${product.slug}`}>{product.name}</a></h3>
       {product.sku && <small className="product-card__sku">Артикул: {product.sku}</small>}
-      <div className="product-card__footer"><div className="product-card__price"><strong>{money(product.price)}</strong>{product.oldPrice && <del>{money(product.oldPrice)}</del>}</div><a className="product-card__button" href={`/products/${product.slug}`} aria-label={`Переглянути ${product.name}`}><ArrowUpRight /></a></div>
+      <div className="product-card__footer"><div className="product-card__price"><strong>{money(product.price)}</strong>{product.oldPrice && <del>{money(product.oldPrice)}</del>}</div><button className="product-card__button" onClick={()=>add(product)} disabled={!available} aria-label={`Додати ${product.name} у кошик`}><ShoppingCart /></button></div>
     </div>
   </article>;
 }

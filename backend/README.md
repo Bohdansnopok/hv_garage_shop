@@ -1,58 +1,59 @@
-# HV Garage API
+# HV Garage Cloudflare API
 
-## Setup
+The API runs on Cloudflare Workers and uses:
+
+- D1 for products, users, orders and request throttling;
+- R2 for persistent product images;
+- Web Crypto for PBKDF2 password hashing, JWT signing and Monobank webhook verification.
+
+## Local development
 
 ```bash
-cp .env.example .env
+cp .dev.vars.example .dev.vars
 npm install
-npm run db:migrate
-npm run db:seed
+npm run db:migrate:local
 npm run dev
 ```
 
-The API runs on `http://localhost:4000` by default.
-Set `ADMIN_EMAIL` and `ADMIN_PASSWORD` before seeding to create or update the
-administrator account.
+The local API is available at `http://localhost:8787`. The first successful login with `ADMIN_EMAIL` and `ADMIN_PASSWORD` creates the initial administrator automatically.
 
-## Endpoints
+## Cloudflare deployment
 
-- `GET /health`
-- `GET /api/products`
-- `GET /api/products/:id`
-- `GET /api/products/slug/:slug`
-- `GET /api/products/stats` — admin only
-- `POST /api/products` — admin only
-- `PATCH /api/products/:id` — admin only
-- `DELETE /api/products/:id` — admin only
-- `POST /api/auth/register`
-- `POST /api/auth/login`
-- `GET /api/auth/me` — authenticated user
+Authenticate once:
 
-Protected routes require the token returned by register or login:
-
-```text
-Authorization: Bearer YOUR_TOKEN
+```bash
+npx wrangler login
 ```
 
-Prices are sent as numbers, for example `3290` or `3290.50`. Product
-specifications are sent as an object:
+Create the free resources:
 
-```json
-{
-  "name": "LED лампи H7 Ultra Vision",
-  "slug": "led-h7-ultra-vision",
-  "category": "car-lighting",
-  "sku": "HV-00001",
-  "price": 1850,
-  "status": "В наявності",
-  "image": "/images/categories/car-lighting.png",
-  "description": "Опис товару",
-  "specs": {
-    "Цоколь": "H7",
-    "Потужність": "65 Вт"
-  }
-}
+```bash
+npx wrangler d1 create hv-garage-db --location eeur
+npx wrangler r2 bucket create hv-garage-images --location eeur
 ```
 
-The product list supports `q`, `category`, `status`, `minPrice`, `maxPrice`
-and `sort` (`newest`, `price_asc`, `price_desc`, `name`) query parameters.
+Copy the D1 `database_id` into `wrangler.jsonc`, then apply migrations:
+
+```bash
+npm run db:migrate:remote
+```
+
+Add secrets without committing their values:
+
+```bash
+npx wrangler secret put JWT_SECRET
+npx wrangler secret put ADMIN_EMAIL
+npx wrangler secret put ADMIN_PASSWORD
+npx wrangler secret put MONO_TOKEN
+npx wrangler secret put NOVA_POSHTA_API_KEY
+```
+
+Deploy the API:
+
+```bash
+npm run deploy
+```
+
+After the frontend deployment, put its public URL into `FRONTEND_URL` in `wrangler.jsonc`, then deploy the API once more. The exact value is required for CORS and the Monobank payment redirect; the webhook URL is derived automatically from the API request host.
+
+The contact form remains intentionally disabled.

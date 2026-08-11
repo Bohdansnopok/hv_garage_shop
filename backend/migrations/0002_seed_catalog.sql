@@ -1,0 +1,5 @@
+INSERT OR IGNORE INTO products (name,slug,category,sku,price,old_price,status,image,description,specs) VALUES
+('Автомагнітола Pioneer MVH-S120','pioneer-mvh-s120','car-audio','HV-00001',3290,3690,'В наявності','/images/categories/car-audio.png','Сучасна автомагнітола з чистим звучанням та зручним керуванням.','{"Виробник":"Pioneer","Формат":"1 DIN","Потужність":"4 × 50 Вт"}'),
+('LED лампи H7 Ultra Vision','led-h7-ultra-vision','car-lighting','HV-00002',1850,NULL,'В наявності','/images/categories/car-lighting.png','Яскраве біле світло та ефективне охолодження для стабільної роботи.','{"Цоколь":"H7","Температура":"6000K","Потужність":"65 Вт"}'),
+('Відеореєстратор RoadCam Pro','roadcam-pro','dashcams','HV-00003',4490,NULL,'В наявності','/images/categories/dashcams.png','Компактний відеореєстратор з якісною нічною зйомкою.','{"Роздільність":"2K","Кут огляду":"150°","Wi‑Fi":"Так"}'),
+('Камера заднього виду AHD','rear-camera-ahd','parking-cameras','HV-00004',1290,NULL,'В наявності','/images/categories/parking-cameras.png','Універсальна камера з чітким зображенням і захистом від вологи.','{"Стандарт":"AHD","Захист":"IP67","Кут огляду":"170°"}');
