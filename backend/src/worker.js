@@ -30,8 +30,9 @@ async function body(request) {
 async function hashPassword(password) {
   const salt = crypto.getRandomValues(new Uint8Array(16));
   const key = await crypto.subtle.importKey("raw", encoder.encode(password), "PBKDF2", false, ["deriveBits"]);
-  const hash = await crypto.subtle.deriveBits({ name: "PBKDF2", hash: "SHA-256", salt, iterations: 210000 }, key, 256);
-  return `pbkdf2$210000$${base64url(salt)}$${base64url(hash)}`;
+  // Cloudflare Web Crypto currently caps PBKDF2 at 100,000 iterations.
+  const hash = await crypto.subtle.deriveBits({ name: "PBKDF2", hash: "SHA-256", salt, iterations: 100000 }, key, 256);
+  return `pbkdf2$100000$${base64url(salt)}$${base64url(hash)}`;
 }
 
 async function verifyPassword(password, stored) {
@@ -186,9 +187,9 @@ async function uploadRoutes(request, env, url) {
   if (url.pathname === "/api/uploads/image" && request.method === "POST") {
     await admin(request, env); const form = await request.formData(), file = form.get("image"); if (!(file instanceof File)) throw new HttpError(400,"Оберіть файл зображення");
     const allowed = { "image/jpeg":"jpg","image/png":"png","image/webp":"webp","image/gif":"gif" }; if (!allowed[file.type]) throw new HttpError(415,"Підтримуються лише JPG, PNG, WEBP або GIF"); if (file.size > 5*1024*1024) throw new HttpError(413,"Зображення має бути не більше 5 МБ");
-    const key = `${new Date().toISOString().slice(0,7)}/${crypto.randomUUID()}.${allowed[file.type]}`; await env.PRODUCT_IMAGES.put(key,file.stream(),{httpMetadata:{contentType:file.type,cacheControl:"public, max-age=31536000, immutable"}}); return data({url:`${url.origin}/uploads/${key}`},201);
+    const key = `${new Date().toISOString().slice(0,7)}/${crypto.randomUUID()}.${allowed[file.type]}`; await env.PRODUCT_IMAGES.put(key,await file.arrayBuffer(),{metadata:{contentType:file.type}}); return data({url:`${url.origin}/uploads/${key}`},201);
   }
-  const match = url.pathname.match(/^\/uploads\/(.+)$/); if (match && request.method === "GET") { const object = await env.PRODUCT_IMAGES.get(decodeURIComponent(match[1])); if (!object) throw new HttpError(404,"Image not found"); const headers = new Headers(); object.writeHttpMetadata(headers); headers.set("etag",object.httpEtag); headers.set("Cache-Control","public, max-age=31536000, immutable"); return new Response(object.body,{headers}); }
+  const match = url.pathname.match(/^\/uploads\/(.+)$/); if (match && request.method === "GET") { const object = await env.PRODUCT_IMAGES.getWithMetadata(decodeURIComponent(match[1]),"arrayBuffer"); if (!object.value) throw new HttpError(404,"Image not found"); const headers = new Headers({"Content-Type":object.metadata?.contentType||"application/octet-stream","Cache-Control":"public, max-age=31536000, immutable"}); return new Response(object.value,{headers}); }
 }
 
 async function novaRequest(env, method, props) {

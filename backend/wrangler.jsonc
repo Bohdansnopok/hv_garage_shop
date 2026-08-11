@@ -3,22 +3,24 @@
   "name": "hv-garage-api",
   "main": "src/worker.js",
   "compatibility_date": "2026-08-01",
+  "workers_dev": true,
+  "preview_urls": false,
   "observability": { "enabled": true },
   "vars": {
-    "FRONTEND_URL": "https://hv-garage-shop.YOUR-SUBDOMAIN.workers.dev"
+    "FRONTEND_URL": "https://hv-garage-shop.hv-garage-snopok.workers.dev"
   },
   "d1_databases": [
     {
       "binding": "DB",
       "database_name": "hv-garage-db",
-      "database_id": "REPLACE_WITH_D1_DATABASE_ID",
+      "database_id": "d5c92947-20a3-4425-882e-47295235d373",
       "migrations_dir": "migrations"
     }
   ],
-  "r2_buckets": [
+  "kv_namespaces": [
     {
       "binding": "PRODUCT_IMAGES",
-      "bucket_name": "hv-garage-images"
+      "id": "89cbb3f65307414490536c88d0f40334"
     }
   ]
 }

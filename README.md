@@ -2,12 +2,17 @@
 
 Production-oriented online store prepared for Cloudflare's free tier.
 
+## Live deployment
+
+- Store: https://hv-garage-shop.hv-garage-snopok.workers.dev
+- API health: https://hv-garage-api.hv-garage-snopok.workers.dev/health
+
 ## Architecture
 
 - `frontend/`: Next.js 16 deployed to Cloudflare Workers with OpenNext.
 - `backend/`: serverless API deployed to Cloudflare Workers.
 - Cloudflare D1: catalog, administrators, customers and orders.
-- Cloudflare R2: uploaded product images.
+- Cloudflare Workers KV: uploaded product images.
 - Monobank Acquiring: card payments and signed payment webhooks.
 - Nova Poshta API: city and warehouse search.
 
@@ -40,7 +45,7 @@ Follow [backend/README.md](backend/README.md) first. When the API URL is known, 
 
 ```bash
 cd frontend
-NEXT_PUBLIC_API_URL=https://YOUR-API.workers.dev/api npm run deploy
+NEXT_PUBLIC_API_URL=https://hv-garage-api.hv-garage-snopok.workers.dev/api npm run deploy
 ```
 
 Then update the backend `FRONTEND_URL` and redeploy the API. A custom domain is optional; both Workers receive free `workers.dev` addresses.

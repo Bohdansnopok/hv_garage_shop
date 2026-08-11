@@ -3,7 +3,7 @@
 The API runs on Cloudflare Workers and uses:
 
 - D1 for products, users, orders and request throttling;
-- R2 for persistent product images;
+- Workers KV for persistent product images;
 - Web Crypto for PBKDF2 password hashing, JWT signing and Monobank webhook verification.
 
 ## Local development
@@ -29,7 +29,7 @@ Create the free resources:
 
 ```bash
 npx wrangler d1 create hv-garage-db --location eeur
-npx wrangler r2 bucket create hv-garage-images --location eeur
+npx wrangler kv namespace create hv-garage-images
 ```
 
 Copy the D1 `database_id` into `wrangler.jsonc`, then apply migrations:
